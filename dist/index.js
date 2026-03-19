@@ -1,0 +1,14 @@
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+const Endereco_1 = require("./Endereco");
+const Telefone_1 = require("./Telefone");
+const Cliente_1 = require("./Cliente");
+const Produto_1 = require("./Produto");
+const Venda_1 = require("./Venda");
+const endereco = new Endereco_1.Endereco("Rua X", 456, "Guarapuava", "PR");
+const telefone1 = new Telefone_1.Telefone("41", 66778899, "celular");
+const cliente = new Cliente_1.Cliente("Jorge", 12345678990, 19990515, "Masculino", endereco, [telefone1]);
+const produto1 = new Produto_1.Produto(11, "celular", 1500);
+const produto2 = new Produto_1.Produto(15, "carregador", 59);
+const venda = new Venda_1.Venda(11, Date.now(), cliente, [produto1, produto2]);
+console.log("Total:", venda.calcularTotal());
